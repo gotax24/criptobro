@@ -1,4 +1,4 @@
-import FormatNumber from "../helpers/FormatNumber";
+import FormatNumber, { FormatQuantity } from "../helpers/FormatNumber";
 import CambioEmoji from "../helpers/ChangeEmoji";
 import RedAndGreen from "../helpers/RedAndGreen";
 import { useFavoriteToggle } from "../hooks/useFavoriteToggle";
@@ -20,6 +20,7 @@ const CriptoInfo = ({ coin }) => {
   } = coin;
 
   const { isFavorite, disabled, error, toggle } = useFavoriteToggle(coin);
+  const upperSymbol = symbol?.toUpperCase() ?? "";
 
   return (
     <div className="info">
@@ -66,20 +67,28 @@ const CriptoInfo = ({ coin }) => {
 
       <p className="p-info">
         Suministro circulante:{" "}
-        <span className="number">{FormatNumber(circulating_supply)}</span>
+        <span className="number">
+          {circulating_supply != null
+            ? `${FormatQuantity(circulating_supply)} ${upperSymbol}`
+            : "—"}
+        </span>
       </p>
 
       <p className="p-info">
         Suministro total:{" "}
         <span className="number">
-          {total_supply != null ? FormatNumber(total_supply) : "—"}
+          {total_supply != null
+            ? `${FormatQuantity(total_supply)} ${upperSymbol}`
+            : "—"}
         </span>
       </p>
 
       <p className="p-info">
         Suministro máximo:{" "}
         <span className="number">
-          {max_supply != null ? FormatNumber(max_supply) : "—"}
+          {max_supply != null
+            ? `${FormatQuantity(max_supply)} ${upperSymbol}`
+            : "—"}
         </span>
       </p>
 

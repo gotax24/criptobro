@@ -7,12 +7,15 @@ import {
   getSafeRedirectPath,
 } from "../api/auth";
 import { useAuthStore } from "../stores/authStore";
+import { useTheme } from "../hooks/useTheme";
 import "../css/login.css";
 import Loading from "./Loading";
 
 const Login = () => {
   const session = useAuthStore((s) => s.session);
   const loading = useAuthStore((s) => s.loading);
+  const { theme } = useTheme();
+  const logoSrc = theme === "dark" ? "/logo-white.svg" : "/logo-black.svg";
   const location = useLocation();
   const from = getSafeRedirectPath(location.state?.from);
   const infoMessage = location.state?.message ?? null;
@@ -77,7 +80,7 @@ const Login = () => {
   return (
     <div className="Login-container">
       <div className="title-logo-container">
-        <img className="logo-login" src="/logo.svg" alt="Logo CriptoBro" />
+        <img className="logo-login" src={logoSrc} alt="Logo CriptoBro" />
         <h1 className="tittle-login">CriptoBro</h1>
       </div>
       <form className="form-login" onSubmit={handleSubmit}>

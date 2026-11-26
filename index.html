@@ -2,15 +2,100 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/logo-black.svg"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/logo-white.svg"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="icon" type="image/svg+xml" href="/logo-white.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="CriptoBro — Trackea criptomonedas con datos en tiempo real de CoinGecko, autenticación con Supabase y favoritos personalizados."
+      content="CriptoBro — Consulta precios, capitalización y gráficas históricas de las 100 principales criptomonedas en tiempo real con CoinGecko y guarda tus favoritos."
     />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Ernesto Bracho" />
     <meta name="theme-color" content="#0c0c0c" />
+    <link rel="canonical" href="https://criptobro.gotax.dev/" />
 
-    <title>CriptoBro</title>
+    <!-- Open Graph (WhatsApp, Discord, LinkedIn, Facebook, Telegram) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CriptoBro" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://criptobro.gotax.dev/" />
+    <meta
+      property="og:title"
+      content="CriptoBro — Precios y Mercado de Criptomonedas en Tiempo Real"
+    />
+    <meta
+      property="og:description"
+      content="Explora cotizaciones, gráficas históricas y capitalización del Top 100 de criptomonedas con datos en vivo de CoinGecko y guarda tus favoritos."
+    />
+    <meta
+      property="og:image"
+      content="https://criptobro.gotax.dev/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="CriptoBro — Panel de seguimiento del mercado de criptomonedas en tiempo real"
+    />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://criptobro.gotax.dev/" />
+    <meta
+      name="twitter:title"
+      content="CriptoBro — Precios y Mercado de Criptomonedas en Tiempo Real"
+    />
+    <meta
+      name="twitter:description"
+      content="Explora cotizaciones, gráficas históricas y capitalización del Top 100 de criptomonedas con datos en vivo de CoinGecko y guarda tus favoritos."
+    />
+    <meta
+      name="twitter:image"
+      content="https://criptobro.gotax.dev/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="CriptoBro — Panel de seguimiento del mercado de criptomonedas en tiempo real"
+    />
+
+    <title>CriptoBro — Precios y Mercado de Criptomonedas en Tiempo Real</title>
+
+    <!-- Datos estructurados JSON-LD (Schema.org) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CriptoBro",
+        "url": "https://criptobro.gotax.dev/",
+        "description": "Plataforma web para consultar precios, capitalización de mercado y gráficas históricas de las 100 principales criptomonedas en tiempo real.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "es",
+        "image": "https://criptobro.gotax.dev/og-image.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Ernesto Bracho",
+          "url": "https://www.gotax.dev/"
+        }
+      }
+    </script>
 
     <!-- Fonts: Work Sans (UI) + JetBrains Mono (datos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

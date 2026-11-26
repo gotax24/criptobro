@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /favoritos
+Disallow: /perfil
+
+Sitemap: https://criptobro.gotax.dev/sitemap.xml

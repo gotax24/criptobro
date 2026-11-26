@@ -18,7 +18,7 @@ export default [
         ecmaFeatures: { jsx: true },
       },
     },
-    settings: { react: { version: "detect" } },
+    settings: { react: { version: "19.2" } },
     plugins: {
       react,
       "react-hooks": reactHooks,

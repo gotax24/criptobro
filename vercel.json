@@ -20,6 +20,14 @@
       "destination": "/robots.txt"
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "source": "/og-image.png",
+      "destination": "/og-image.png"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

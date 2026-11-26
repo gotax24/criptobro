@@ -14,7 +14,7 @@ const Menu = () => {
 
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const VITE_NAME = import.meta.env.VITE_NAME_PAGE;
+  const VITE_NAME = import.meta.env.VITE_NAME_PAGE ?? "CriptoBro";
   const { theme } = useTheme();
   const logoSrc = theme === "dark" ? "/logo-white.svg" : "/logo-black.svg";
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,14 +37,44 @@ const Menu = () => {
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    const mediaQuery = window.matchMedia("(min-width: 869px)");
+    const handleViewportChange = (event) => {
+      if (event.matches) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    mediaQuery.addEventListener("change", handleViewportChange);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      mediaQuery.removeEventListener("change", handleViewportChange);
+    };
+  }, [menuOpen]);
+
   return (
     <header className="main-menu">
-      <div className="logo-title-container">
+      <NavLink
+        to="/"
+        className="logo-title-container"
+        onClick={() => setMenuOpen(false)}
+      >
         <img className="logo-menu" src={logoSrc} alt="" />
-        <h1 className="tittle-menu">{VITE_NAME}</h1>
-      </div>
+        <span className="tittle-menu">{VITE_NAME}</span>
+      </NavLink>
 
       <button
+        type="button"
         className={`hamburger-menu ${menuOpen ? "open" : ""}`}
         onClick={toggleMenu}
         aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
@@ -57,10 +87,13 @@ const Menu = () => {
         </div>
       </button>
 
-      <nav className={`nav-menu ${menuOpen ? "active" : ""}`}>
+      <nav
+        className={`nav-menu ${menuOpen ? "active" : ""}`}
+        aria-label="Navegación principal"
+      >
         <ul>
           <li className="item-nav">
-            <NavLink to="/" onClick={() => setMenuOpen(false)}>
+            <NavLink to="/" end onClick={() => setMenuOpen(false)}>
               Inicio
             </NavLink>
           </li>

@@ -11,6 +11,6 @@ export default defineConfig({
     }),
   ],
   server: {
-    allowedHosts: ["layers-hip-significantly-myth.trycloudflare.com"],
+    allowedHosts: [".trycloudflare.com"],
   },
 });

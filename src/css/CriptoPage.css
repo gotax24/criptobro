@@ -156,7 +156,7 @@
 .error {
   padding: var(--space-3) var(--space-4);
   background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
+  border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
   color: var(--accent);
   font-family: var(--font-body);

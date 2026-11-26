@@ -14,6 +14,13 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.logo-title-container:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .logo-menu {
@@ -42,10 +49,10 @@
 }
 
 .item-nav a {
-  font-family: var(--font-mono);
-  font-size: var(--fs-base);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
-  color: var(--text);
+  color: var(--text-muted);
   text-decoration: none;
   padding: var(--space-2);
   display: block;
@@ -57,7 +64,12 @@
 }
 
 .item-nav a:hover {
+  color: var(--text);
+}
+
+.item-nav a.active {
   color: var(--accent);
+  font-weight: var(--fw-semibold);
 }
 
 .item-nav a:focus-visible {
@@ -67,10 +79,10 @@
 
 /* === Botón de logout === */
 .logout-button {
-  font-family: var(--font-mono);
-  font-size: var(--fs-base);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
-  color: var(--text);
+  color: var(--text-muted);
   background: transparent;
   border: none;
   padding: var(--space-2);
@@ -232,20 +244,29 @@
     position: absolute;
     top: 100%;
     right: 0;
-    left: 100%;
     background: var(--surface);
     width: 250px;
     height: auto;
     padding: var(--space-4);
-    transition: left var(--transition-base);
-    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition:
+      opacity var(--transition-base),
+      transform var(--transition-base),
+      visibility var(--transition-base);
+    box-shadow: var(--shadow-md);
     z-index: 100;
     border-left: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
   }
 
   .nav-menu.active {
-    left: calc(100% - 250px);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
   }
 
   .nav-menu ul {

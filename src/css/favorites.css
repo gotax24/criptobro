@@ -1,31 +1,63 @@
 /* === Contenedor principal === */
 .container-favoritos {
   width: 100%;
-  max-width: 800px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: var(--space-8) var(--space-4);
+  padding: var(--space-8) var(--space-4) var(--space-12);
   animation: fadeIn var(--transition-slow) ease both;
 }
 
-/* === Título de página === */
+/* === Cabecera de página === */
+.favoritos-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
 .titulo-favoritos {
-  text-align: center;
   font-family: var(--font-body);
   font-size: var(--fs-2xl);
   font-weight: var(--fw-semibold);
   color: var(--text);
   letter-spacing: var(--ls-tight);
-  margin-bottom: var(--space-6);
+  margin: 0;
+}
+
+.favoritos-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  font-feature-settings:
+    "tnum" 1,
+    "zero" 1;
 }
 
 /* === Estado vacío === */
-.empty-message {
+.favoritos-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  padding: var(--space-12) var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.empty-message {
   font-family: var(--font-body);
   font-size: var(--fs-base);
   color: var(--text-muted);
   line-height: var(--lh-relaxed);
-  margin-bottom: var(--space-6);
+  max-width: 48ch;
+  margin: 0 0 var(--space-6) 0;
 }
 
 .link-ver-criptos {
@@ -38,7 +70,7 @@
   font-weight: var(--fw-semibold);
   color: #ffffff;
   background: var(--accent);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   text-decoration: none;
   transition:
     background-color var(--transition-base),
@@ -47,6 +79,7 @@
 
 .link-ver-criptos:hover {
   background: var(--accent-hover);
+  color: #ffffff;
   transform: translateY(-1px);
 }
 
@@ -60,7 +93,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   padding: 0;
   margin: 0;
 }
@@ -70,7 +103,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-6);
   padding: var(--space-4) var(--space-5);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -112,8 +145,9 @@
 /* === Link a detalle === */
 .link-favorito {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
   flex: 1;
   min-width: 0;
   text-decoration: none;
@@ -122,7 +156,7 @@
 }
 
 .link-favorito:hover {
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .link-favorito:focus-visible {
@@ -131,10 +165,30 @@
   border-radius: var(--radius-sm);
 }
 
+.favorito-identidad {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.favorito-img {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.favorito-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 /* === Nombre del favorito === */
 .favorito-nombre {
   font-family: var(--font-body);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-base);
   font-weight: var(--fw-semibold);
   color: var(--text);
   white-space: nowrap;
@@ -145,12 +199,49 @@
 /* === Símbolo del favorito === */
 .favorito-simbolo {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
   color: var(--text-muted);
   letter-spacing: var(--ls-wide);
   text-transform: uppercase;
+  font-feature-settings:
+    "tnum" 1,
+    "zero" 1;
+}
+
+/* === Precio y variación en vivo === */
+.favorito-mercado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   flex-shrink: 0;
+}
+
+.favorito-precio {
+  font-family: var(--font-mono);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  font-feature-settings:
+    "tnum" 1,
+    "zero" 1;
+}
+
+.favorito-cambio {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  font-feature-settings:
+    "tnum" 1,
+    "zero" 1;
+}
+
+.favorito-cambio.is-positive {
+  color: var(--positive);
+}
+
+.favorito-cambio.is-negative {
+  color: var(--negative);
 }
 
 /* === Botón quitar === */
@@ -160,7 +251,7 @@
   font-family: var(--font-body);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
-  color: var(--text);
+  color: var(--text-muted);
   background: transparent;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -190,7 +281,7 @@
 /* === Error === */
 .favoritos-error {
   width: 100%;
-  max-width: 800px;
+  max-width: 860px;
   margin: 0 auto;
   padding: var(--space-8) var(--space-4);
   animation: fadeIn var(--transition-slow) ease both;
@@ -200,12 +291,16 @@
   text-align: center;
   padding: var(--space-4);
   background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
+  border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
   color: var(--accent);
   font-family: var(--font-body);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
+}
+
+.favoritos-mutation-error {
+  margin-bottom: var(--space-4);
 }
 
 /* === Responsive === */
@@ -217,13 +312,12 @@
 
   .titulo-favoritos {
     font-size: var(--fs-xl);
-    margin-bottom: var(--space-4);
   }
 
   .item-favorito {
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-3);
+    align-items: stretch;
+    gap: var(--space-4);
   }
 
   .btn-quitar-favorito {
